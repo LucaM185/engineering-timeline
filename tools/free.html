@@ -1,0 +1,4 @@
+<!DOCTYPE html><body><script src="../manifest.js"></script><script src="../kit.js"></script><script>
+// render, drop caches, render again: both must match
+const ids=new URLSearchParams(location.search).get('ids').split(',');K.q=.25;
+for(const id of ids){const s=document.createElement('script');s.src='../scenes/'+id+'.js';s.onload=()=>{const m=SCENES.find(a=>a.id===id),L=K.reg[id].loop,T=[.3,.6,.85].map(u=>u*L);let r='ok';try{const g=t=>{const c=document.createElement('canvas');c.width=400;c.height=225;const x=c.getContext('2d');K.render(x,m,t,0,.25);return x.getImageData(0,0,400,225).data.join()};const a=T.map(g);K.free(id);const b=T.map(g);if(a.join('|')!==b.join('|'))r='DIFFERS'}catch(e){r='ERROR '+e}const p=document.createElement('p');p.textContent='##'+id+' '+r;document.body.append(p)};document.body.append(s)}</script>

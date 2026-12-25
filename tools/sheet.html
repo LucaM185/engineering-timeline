@@ -1,0 +1,5 @@
+<!DOCTYPE html><body style="margin:0;background:#222"><script src="../manifest.js"></script><script src="../kit.js"></script><script>
+const q=new URLSearchParams(location.search),id=q.get('id'),m=SCENES.find(s=>s.id===id),ts=q.get('t').split(',').map(Number),W=+q.get('w')||800;
+window.onerror=(m)=>{document.title='ERR '+m};
+const s=document.createElement('script');s.src='../scenes/'+id+'.js';s.onload=()=>{K.q=W/1600;let ms=0;for(const t of ts){const c=document.createElement('canvas');c.width=W;c.height=W*9/16;c.style.cssText='float:left';document.body.append(c);const x=c.getContext('2d');K.render(x,m,t,0,W/1600);const a=performance.now();for(let i=0;i<5;i++)K.render(x,m,t,0,W/1600);x.getImageData(0,0,1,1);ms=Math.max(ms,(performance.now()-a)/5);x.setTransform(1,0,0,1,0,0);x.font='16px sans-serif';x.fillStyle='#fff';x.fillText('t='+t,8,20)}
+document.title='OK worst frame '+ms.toFixed(1)+'ms, loop '+K.reg[id].loop};document.body.append(s)</script>

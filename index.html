@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Forty machines that changed everything</title>
+<meta name="claude:search" content="A horizontally scrolling illustrated timeline of 40 great engineering achievements from the Wright Flyer in 1903 to the Starship booster catch in 2024. Each one is a full-screen animated scene with its year, a key figure and a short fact. Scroll, drag, use arrow keys or jump with the year scrubber along the bottom.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0a0a12;color:#fff;overflow:hidden;font-family:"Barlow Condensed","Avenir Next Condensed","Arial Narrow",sans-serif}
+#track{--w:177.78vh;position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;display:flex;scrollbar-width:none;cursor:grab;outline:0}
+@supports(height:1dvh){#track{--w:177.78dvh}}
+#track::-webkit-scrollbar{display:none}#track.drag{cursor:grabbing;user-select:none}
+section{position:relative;flex:none;width:var(--w);height:100%}section+section{margin-left:calc(var(--w)*-.13)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+section+section canvas,section+section .shade{-webkit-mask-image:linear-gradient(90deg,transparent,#000 13%);mask-image:linear-gradient(90deg,transparent,#000 13%)}
+.shade{position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,rgba(6,6,14,.72));pointer-events:none}
+.cap{position:absolute;left:16%;bottom:84px;width:min(560px,86vw);text-shadow:0 1px 14px rgba(0,0,0,.45);pointer-events:none;opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s}
+.on .cap{opacity:1;transform:none}
+.cap b{display:block;font-weight:600;font-size:clamp(64px,13vh,132px);line-height:.82;letter-spacing:-.02em}
+.cap h2{margin:.35em 0 0;font-weight:600;font-size:clamp(26px,4vh,40px);line-height:1.05}
+.cap p{margin:.35em 0 0;font-size:clamp(17px,2.3vh,21px);line-height:1.32;max-width:52ch}.cap p strong{font-weight:600;color:#ffd99a}
+nav{position:fixed;inset:auto 0 0;height:64px;padding:0 20px;display:flex;align-items:center;gap:14px}
+#bar{position:relative;flex:1;height:44px;cursor:pointer;touch-action:none}
+#bar i{position:absolute;top:50%;width:2px;height:12px;margin:-6px 0 0 -1px;background:rgba(255,255,255,.5);border-radius:1px;transition:height .25s,margin .25s}
+#bar i.on{height:28px;margin-top:-14px;background:#fff}
+#bar span{position:absolute;top:0;transform:translate(-50%,-85%);font-size:16px;font-weight:500;white-space:nowrap;background:rgba(8,8,18,.8);padding:3px 10px;border-radius:4px;opacity:0;transition:opacity .2s;pointer-events:none}#bar.hot span{opacity:1}
+button{width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:grid;place-items:center}button:hover{background:rgba(255,255,255,.28)}
+button:focus-visible,#bar:focus-visible{outline:2px solid #ffd99a;outline-offset:2px}svg{width:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){.cap{left:calc(57% - 46vw);bottom:76px}#prev,#next{display:none}}
+@media(prefers-reduced-motion:reduce){.cap{transition:none}}
+</style></head><body>
+<h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px">Forty machines that changed everything</h1>
+<main id="track" tabindex="0" aria-label="Timeline, scroll sideways"></main>
+<nav aria-label="Timeline controls"><button id="play" aria-label="Pause animation"><svg viewBox="0 0 24 24"><path/></svg></button>
+<div id="bar" role="slider" tabindex="0" aria-label="Year" aria-valuemin="1" aria-valuemax="40"></div>
+<button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></nav>
+<script src="manifest.js"></script><script src="kit.js"></script>
+<script>for(const s of SCENES)document.write('<script src="scenes/'+s.id+'.js"><\/script>')</script>
+<script src="app.js"></script></body></html>
